@@ -71,6 +71,13 @@ var undocumentedQuery = map[string]string{
 var excludedShareRoutes = map[string]string{
 	"POST /search/metadata": "only used by the /search page, never the share page",
 	"POST /assets":          "uploads, enabled with SHARE_GUARD_ALLOW_UPLOAD",
+	// Resumable uploads, new (Alpha) in Immich 4.0. The 4.0 web uploader
+	// still uses POST /assets.
+	"POST /uploads":             "resumable uploads, not used by the web app",
+	"GET /uploads/{id}":         "resumable uploads, not used by the web app",
+	"PATCH /uploads/{id}":       "resumable uploads, not used by the web app",
+	"DELETE /uploads/{id}":      "resumable uploads, not used by the web app",
+	"PUT /uploads/{id}/sidecar": "resumable uploads, not used by the web app",
 }
 
 type bodyKind int
@@ -169,6 +176,7 @@ var timelineDeny = map[string]string{
 	"orderBy":         "not used by the share page",
 	"bbox":            "not used by the share page",
 	"withCoordinates": "not used by the share page",
+	"hasCoordinates":  "only used by the geolocation utility page",
 	"withStacked":     "not used by the share page",
 }
 

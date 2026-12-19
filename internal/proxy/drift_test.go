@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-const fixture = "testdata/immich-openapi-3.4.1.json"
+const fixture = "testdata/immich-openapi-4.0.0.json"
 
 func readFixture(t *testing.T) []byte {
 	t.Helper()
@@ -48,7 +48,7 @@ func TestDriftFixtureClean(t *testing.T) {
 		for _, rt := range info.shareRoutes {
 			ids = append(ids, rt.id())
 		}
-		want := "POST /search/metadata"
+		want := "POST /search/metadata,POST /uploads,GET /uploads/{id},PATCH /uploads/{id},DELETE /uploads/{id},PUT /uploads/{id}/sidecar"
 		if !upload {
 			want += ",POST /assets"
 		}
@@ -181,7 +181,7 @@ func TestDriftDetects(t *testing.T) {
 		`POST /download/info: unreviewed body field: "zip": add it to the body struct or deny it with a reason`,
 		`POST /download/archive: allowed body field not in spec: "archiveName"`,
 		`POST /download/info: denied body field not in spec: "userId"`,
-		`GET /assets/{id}/thumbnail: request schema changed: query size: reviewed {"required":false,"schema":{"enum":["fullsize","original","preview","thumbnail"],"type":"string"}}, now {"required":false,"schema":{"enum":["fullsize","huge","original","preview","thumbnail"],"type":"string"}}`,
+		`GET /assets/{id}/thumbnail: request schema changed: query size: reviewed {"required":false,"schema":{"enum":["fullsize","preview","thumbnail"],"type":"string"}}, now {"required":false,"schema":{"enum":["fullsize","huge","preview","thumbnail"],"type":"string"}}`,
 		`GET /albums/{id}: request schema changed: permission: reviewed "album.read", now "album.update"`,
 		`GET /timeline/bucket: request schema changed: query order: reviewed {"required":false,"schema":{"enum":["asc","desc"],"type":"string"}}, now {"required":true,"schema":{"enum":["asc","desc"],"type":"string"}}`,
 		`POST /download/info: request schema changed: body application/json field archiveSize: reviewed {"maximum":9007199254740991,"minimum":1,"type":"integer"}, now {"maximum":9007199254740991,"minimum":1024,"type":"integer"}`,
